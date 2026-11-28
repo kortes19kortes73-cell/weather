@@ -2,22 +2,55 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather – погода й одяг</title>
 </head>
 <body>
+  <header>
+    <h1>Weather</h1>
+    <nav aria-label="Основна навігація">
+      <a href="#pogoda">Погода</a>
+      <a href="#poshuk">Пошук міста</a>
+      <a href="#odynytsi">Одиниці</a>
+    </nav>
+  </header>
+
   <main>
-    <h1>Hello, project</h1>
-    <p>Це невеликий проєкт, у якому я знайомлюся з веброзробкою та створюю свою першу сторінку.</p>
+    <section id="pogoda" aria-labelledby="pogoda-title">
+      <h2 id="pogoda-title">Погода в Києві</h2>
+      <p>+18°C</p>
+      <p>Відчувається як +16°C</p>
+      <p>Одягніть куртку та вітрівку</p>
+      <button type="button">Оновити погоду</button>
+      <ul>
+        <li>Вітер: 12 км/год, Пн-Зх</li>
+        <li>Схід: 07:32</li>
+        <li>Захід: 17:48</li>
+        <li>Вологість: 65%</li>
+        <li>Тиск: 755 мм рт. ст.</li>
+      </ul>
+      <p>Офлайн-режим (дані за 11:55)</p>
+      <a href="#poshuk">Змінити місто</a>
+    </section>
 
-    <h2>Мої інтереси</h2>
-    <ul>
-      <li>Подорожі</li>
-      <li>Музика</li>
-      <li>Фотографія</li>
-    </ul>
+    <section id="poshuk" aria-labelledby="poshuk-title">
+      <h2 id="poshuk-title">Пошук міста</h2>
+      <label for="city-name">Назва міста</label>
+      <input id="city-name" name="city-name" type="text">
+      <button type="button">Пошук</button>
+      <p>Львів: +15°C</p>
+      <a href="#pogoda">Застосувати місто</a>
+    </section>
 
-    <button type="button" onclick="alert('Привіт! Радий бачити тебе на моїй сторінці!')">Привітатися</button>
+    <section id="odynytsi" aria-labelledby="odynytsi-title">
+      <h2 id="odynytsi-title">Одиниці вимірювання</h2>
+      <fieldset>
+        <legend>Температура</legend>
+        <label><input type="radio" name="temperature" value="celsius" checked> Цельсій</label>
+        <label><input type="radio" name="temperature" value="fahrenheit"> Фаренгейт</label>
+      </fieldset>
+      <button type="button">Застосувати</button>
+    </section>
   </main>
 </body>
 </html>

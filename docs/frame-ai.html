@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather – перша відповідь ШІ</title>
+</head>
+<body>
+  <header>
+    <h1>Weather</h1>
+    <nav>
+      <a href="#pogoda">Погода</a>
+      <a href="#poshuk">Пошук міста</a>
+      <a href="#odynytsi">Одиниці</a>
+    </nav>
+  </header>
+  <main>
+    <section id="pogoda">
+      <h2>Погода в Києві</h2>
+      <p>+18°C</p>
+      <p>Вітер: 12 км/год, Пн-Зх</p>
+      <p>Схід: 07:32; Захід: 17:48</p>
+      <p>Вологість: 65%; Тиск: 755 мм рт. ст.</p>
+      <button type="button">Оновити погоду</button>
+      <a href="#poshuk">Змінити місто</a>
+    </section>
+    <section id="poshuk">
+      <h2>Пошук міста</h2>
+      <label for="city-name">Назва міста</label>
+      <input id="city-name" type="text">
+      <button type="button">Пошук</button>
+    </section>
+    <section id="odynytsi">
+      <h2>Одиниці вимірювання</h2>
+      <button type="button">Цельсій</button>
+      <button type="button">Фаренгейт</button>
+      <a href="#pogoda">Застосувати</a>
+    </section>
+  </main>
+</body>
+</html>
