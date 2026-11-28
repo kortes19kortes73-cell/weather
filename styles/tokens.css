@@ -1,0 +1,11 @@
+:root {
+  --color-primary: #1E6B52;
+  --color-text: #1F2933;
+  --color-muted: #52606D;
+  --color-bg: #FFFFFF;
+  --color-surface: #E8F3EF;
+  --color-danger: #C0392B;
+  --font-main: Arial, sans-serif;
+  --space: 8px;
+  --radius: 8px;
+}

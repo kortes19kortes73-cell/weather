@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weather – погода й одяг</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
   <header>
@@ -18,28 +20,31 @@
   <main>
     <section id="pogoda" aria-labelledby="pogoda-title">
       <h2 id="pogoda-title">Погода в Києві</h2>
-      <p>+18°C</p>
-      <p>Відчувається як +16°C</p>
-      <p>Одягніть куртку та вітрівку</p>
-      <button type="button">Оновити погоду</button>
-      <ul>
-        <li>Вітер: 12 км/год, Пн-Зх</li>
-        <li>Схід: 07:32</li>
-        <li>Захід: 17:48</li>
-        <li>Вологість: 65%</li>
-        <li>Тиск: 755 мм рт. ст.</li>
+      <p id="current-temperature" class="temperature">+18°C</p>
+      <p id="feels-like">Відчувається як +16°C</p>
+      <p id="clothing-advice">Одягніть куртку та вітрівку</p>
+      <button id="refresh-weather" class="btn btn-primary" type="button">Оновити погоду</button>
+      <p id="weather-status" role="status" aria-live="polite"></p>
+      <ul class="weather-details">
+        <li id="wind-info">Вітер: 12 км/год, Пн-Зх</li>
+        <li id="sunrise-info">Схід: 07:32</li>
+        <li id="sunset-info">Захід: 17:48</li>
+        <li id="humidity-info">Вологість: 65%</li>
+        <li id="pressure-info">Тиск: 755 мм рт. ст.</li>
       </ul>
-      <p>Офлайн-режим (дані за 11:55)</p>
-      <a href="#poshuk">Змінити місто</a>
+      <p id="offline-status"></p>
+      <a class="btn btn-secondary" href="#poshuk">Змінити місто</a>
     </section>
 
     <section id="poshuk" aria-labelledby="poshuk-title">
       <h2 id="poshuk-title">Пошук міста</h2>
-      <label for="city-name">Назва міста</label>
-      <input id="city-name" name="city-name" type="text">
-      <button type="button">Пошук</button>
-      <p>Львів: +15°C</p>
-      <a href="#pogoda">Застосувати місто</a>
+      <form id="city-search-form">
+        <label for="city-name">Назва міста</label>
+        <input id="city-name" name="city-name" type="text" autocomplete="off" required>
+        <button class="btn btn-primary" type="submit">Пошук</button>
+      </form>
+      <p id="search-result" role="status" aria-live="polite"></p>
+      <a id="apply-city" class="btn btn-secondary" href="#pogoda" hidden>Застосувати місто</a>
     </section>
 
     <section id="odynytsi" aria-labelledby="odynytsi-title">
@@ -49,8 +54,9 @@
         <label><input type="radio" name="temperature" value="celsius" checked> Цельсій</label>
         <label><input type="radio" name="temperature" value="fahrenheit"> Фаренгейт</label>
       </fieldset>
-      <button type="button">Застосувати</button>
+      <button id="apply-units" class="btn btn-primary" type="button">Застосувати</button>
     </section>
   </main>
+  <script src="scripts/app.js"></script>
 </body>
 </html>
