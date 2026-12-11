@@ -29,3 +29,5 @@
 - [Дизайн](docs/DESIGN.md)
 - [Архітектура](docs/ARCHITECTURE.md)
 - [Перевірка HTML](docs/HTML-CHECK.md)
+- [Перевірка стилів](docs/CSS-CHECK.md)
+- [Перша відповідь ШІ зі стилями](docs/css-ai.css)
