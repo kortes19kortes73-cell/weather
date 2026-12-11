@@ -25,6 +25,14 @@ main {
   border-bottom: 1px solid var(--color-surface);
 }
 
+.header,
+main,
+.nav,
+section,
+.weather-details {
+  min-width: 0;
+}
+
 .header h1 {
   margin: 0;
   color: var(--color-primary);
@@ -33,6 +41,7 @@ main {
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
@@ -111,6 +120,21 @@ form {
   gap: var(--space);
 }
 
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+}
+
 label {
   color: var(--color-muted);
 }
@@ -124,6 +148,13 @@ input[type="text"] {
   color: var(--color-text);
   background: var(--color-bg);
   font: inherit;
+}
+
+input[type="radio"] {
+  width: calc(var(--space) * 2);
+  height: calc(var(--space) * 2);
+  margin: 0;
+  accent-color: var(--color-primary);
 }
 
 [hidden] {
