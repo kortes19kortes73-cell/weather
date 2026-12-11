@@ -8,12 +8,12 @@
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-  <header>
+  <header class="header">
     <h1>Weather</h1>
-    <nav aria-label="Основна навігація">
-      <a href="#pogoda">Погода</a>
-      <a href="#poshuk">Пошук міста</a>
-      <a href="#odynytsi">Одиниці</a>
+    <nav class="nav" aria-label="Основна навігація">
+      <a class="nav__link" href="#pogoda">Погода</a>
+      <a class="nav__link" href="#poshuk">Пошук міста</a>
+      <a class="nav__link" href="#odynytsi">Одиниці</a>
     </nav>
   </header>
 
@@ -24,7 +24,7 @@
       <p id="feels-like">Відчувається як +16°C</p>
       <p id="clothing-advice">Одягніть куртку та вітрівку</p>
       <button id="refresh-weather" class="btn btn-primary" type="button">Оновити погоду</button>
-      <p id="weather-status" role="status" aria-live="polite"></p>
+      <p id="weather-status" class="empty-state" role="status" aria-live="polite"></p>
       <ul class="weather-details">
         <li id="wind-info">Вітер: 12 км/год, Пн-Зх</li>
         <li id="sunrise-info">Схід: 07:32</li>
@@ -43,7 +43,7 @@
         <input id="city-name" name="city-name" type="text" autocomplete="off" required>
         <button class="btn btn-primary" type="submit">Пошук</button>
       </form>
-      <p id="search-result" role="status" aria-live="polite"></p>
+      <p id="search-result" class="empty-state" role="status" aria-live="polite"></p>
       <a id="apply-city" class="btn btn-secondary" href="#pogoda" hidden>Застосувати місто</a>
     </section>
 
