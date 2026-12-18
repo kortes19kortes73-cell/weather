@@ -29,9 +29,26 @@ function renderCities() {
     nameText.className = "city-name";
     nameText.textContent = cityName;
 
-    item.append(nameText);
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "btn btn-danger";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Видалити";
+    deleteButton.addEventListener("click", function () {
+      deleteCity(cityName);
+    });
+
+    item.append(nameText, deleteButton);
     cityList.append(item);
   }
+}
+
+function deleteCity(cityName) {
+  const index = cities.indexOf(cityName);
+  if (index === -1) return;
+
+  cities.splice(index, 1);
+  searchResult.textContent = `${cityName} видалено`;
+  renderCities();
 }
 
 function addCity(cityName) {
