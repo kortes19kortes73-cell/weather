@@ -34,6 +34,8 @@
 - [Перевірка сценарію № 1 на JavaScript](docs/JS-CHECK.md)
 - [Перша відповідь ШІ для JavaScript](docs/js-ai.js)
 - [Перевірка сценарію № 2 в агентному режимі](docs/AGENT-CHECK.md)
+- [Перевірка збереження](docs/DATA-CHECK.md)
+- [Перша відповідь ШІ для localStorage](docs/data-ai.js)
 
 ## Практична № 9
 - `scripts/app.js` – код сценарію US-6 «Ручний пошук і додавання міста».
