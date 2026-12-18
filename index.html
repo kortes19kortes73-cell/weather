@@ -40,10 +40,11 @@
       <h2 id="poshuk-title">Пошук міста</h2>
       <form id="city-search-form">
         <label for="city-name">Назва міста</label>
-        <input id="city-name" name="city-name" type="text" autocomplete="off" required>
-        <button class="btn btn-primary" type="submit">Пошук</button>
+        <input id="city-name" name="city-name" type="text" autocomplete="off">
+        <button id="add-city" class="btn btn-primary" type="submit">Пошук</button>
       </form>
       <p id="search-result" class="empty-state" role="status" aria-live="polite"></p>
+      <ul class="city-list"></ul>
       <a id="apply-city" class="btn btn-secondary" href="#pogoda" hidden>Застосувати місто</a>
     </section>
 

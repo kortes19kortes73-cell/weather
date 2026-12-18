@@ -35,6 +35,13 @@
 - Кожне поле input має label for з відповідним id.
 - Стилі – лише в styles/, без атрибута style.
 - Код – лише в scripts/, без onclick у HTML.
+- JavaScript – лише в scripts/app.js і підключення script src перед /body.
+- Елементи шукай через querySelector лише за id та класами, які є в index.html.
+- Повідомлення виводь у p class="message" або наявний p з class="empty-state", без alert.
+- Текст на сторінку додавай через textContent, не innerHTML.
+- Змінні оголошуй через const або let, без var.
+- Перевіряй повторення в масиві через includes().
+- Порожній рядок перевіряй після trim().
 - Кольори і відступи — лише через var(--…).
 - Без фіксованої ширини блоків у px: використовуй max-width або flex.
 - Спершу телефон: базові стилі для 360px, потім @media (min-width: 768px).
