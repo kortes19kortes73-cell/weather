@@ -8,7 +8,8 @@ const cityList = document.querySelector(".city-list");
 
 let selectedCity = null;
 let units = localStorage.getItem("weatherUnits") || "celsius";
-const cities = ["Київ", "Львів", "Одеса"];
+let cities = ["Київ", "Львів", "Одеса"];
+const CITIES_STORAGE_KEY = "weather-cities";
 
 const unitLabels = {
   celsius: { temperature: "°C", wind: "км/год", windApi: "kmh" },
@@ -17,6 +18,24 @@ const unitLabels = {
 
 function setText(selector, text) {
   document.querySelector(selector).textContent = text;
+}
+
+function saveCities() {
+  localStorage.setItem(CITIES_STORAGE_KEY, JSON.stringify(cities));
+}
+
+function loadCities() {
+  const text = localStorage.getItem(CITIES_STORAGE_KEY);
+  if (text === null) return;
+
+  try {
+    const savedCities = JSON.parse(text);
+    if (Array.isArray(savedCities)) {
+      cities = savedCities;
+    }
+  } catch (error) {
+    localStorage.removeItem(CITIES_STORAGE_KEY);
+  }
 }
 
 function renderCities() {
@@ -47,6 +66,7 @@ function deleteCity(cityName) {
   if (index === -1) return;
 
   cities.splice(index, 1);
+  saveCities();
   searchResult.textContent = `${cityName} видалено`;
   renderCities();
 }
@@ -58,6 +78,7 @@ function addCity(cityName) {
   }
 
   cities.push(cityName);
+  saveCities();
   cityInput.value = "";
   searchResult.textContent = "";
   renderCities();
@@ -250,6 +271,7 @@ applyUnitsButton.addEventListener("click", async () => {
   }
 });
 
+loadCities();
 renderCachedWeather();
 document.querySelectorAll('input[name="temperature"]').forEach((input) => {
   input.checked = input.value === units;
