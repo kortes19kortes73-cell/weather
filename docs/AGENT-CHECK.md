@@ -65,5 +65,5 @@
 
 ## 5. Pull request
 
-- Номер: очікується після створення pull request.
-- Посилання: очікується після створення pull request.
+- Номер: #1
+- Посилання: https://github.com/kortes19kortes73-cell/weather/pull/1
