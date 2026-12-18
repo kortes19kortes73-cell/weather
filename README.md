@@ -31,3 +31,10 @@
 - [Перевірка HTML](docs/HTML-CHECK.md)
 - [Перевірка стилів](docs/CSS-CHECK.md)
 - [Перша відповідь ШІ зі стилями](docs/css-ai.css)
+- [Перевірка сценарію № 1 на JavaScript](docs/JS-CHECK.md)
+- [Перша відповідь ШІ для JavaScript](docs/js-ai.js)
+
+## Практична № 9
+- `scripts/app.js` – код сценарію US-6 «Ручний пошук і додавання міста».
+- `docs/JS-CHECK.md` – перевірка сценарію.
+- `docs/js-ai.js` – перша відповідь ШІ без подальших виправлень.
