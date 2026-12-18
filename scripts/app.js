@@ -4,9 +4,11 @@ const searchResult = document.querySelector("#search-result");
 const applyCity = document.querySelector("#apply-city");
 const refreshButton = document.querySelector("#refresh-weather");
 const applyUnitsButton = document.querySelector("#apply-units");
+const cityList = document.querySelector(".city-list");
 
 let selectedCity = null;
 let units = localStorage.getItem("weatherUnits") || "celsius";
+const cities = ["Київ", "Львів", "Одеса"];
 
 const unitLabels = {
   celsius: { temperature: "°C", wind: "км/год", windApi: "kmh" },
@@ -15,6 +17,33 @@ const unitLabels = {
 
 function setText(selector, text) {
   document.querySelector(selector).textContent = text;
+}
+
+function renderCities() {
+  cityList.textContent = "";
+  for (const cityName of cities) {
+    const item = document.createElement("li");
+    item.className = "card";
+
+    const nameText = document.createElement("span");
+    nameText.className = "city-name";
+    nameText.textContent = cityName;
+
+    item.append(nameText);
+    cityList.append(item);
+  }
+}
+
+function addCity(cityName) {
+  if (cities.includes(cityName)) {
+    searchResult.textContent = "Таке місто уже є";
+    return;
+  }
+
+  cities.push(cityName);
+  cityInput.value = "";
+  searchResult.textContent = "";
+  renderCities();
 }
 
 function formatTime(isoTime) {
@@ -160,7 +189,11 @@ searchForm.addEventListener("submit", async (event) => {
     const city = await findCity(name);
     selectedCity = city;
     const country = city.country || "";
-    searchResult.textContent = `${city.name}${country ? `, ${country}` : ""}`;
+    const isNewCity = !cities.includes(city.name);
+    addCity(city.name);
+    if (isNewCity) {
+      searchResult.textContent = `${city.name}${country ? `, ${country}` : ""}`;
+    }
     applyCity.hidden = false;
   } catch (error) {
     searchResult.textContent = error.message;
@@ -210,3 +243,5 @@ if (!selectedCity) {
     .then(loadWeather)
     .catch((error) => setText("#weather-status", error.message));
 }
+
+renderCities();
